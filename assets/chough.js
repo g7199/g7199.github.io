@@ -98,7 +98,8 @@
     let raf = 0, last = 0, target = null, drag = null, shown = "";
     const keys = { left: false, right: false, up: false, down: false, slow: false };
     const P = { x: 300, y: 300, vx: 0, inv: 0, flap: 0 };
-    const B = { x: 300, y: 18, w: 150, h: 40, flash: 0, phase: 0 };
+    const PAD = 12;
+    const B = { x: 300, y: 16, w: 180, h: 44, flash: 0, phase: 0 };
 
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const clock = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -111,6 +112,7 @@
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitReviewer();
       P.x = clamp(P.x, 16, W - 16);
       P.y = clamp(P.y, H * 0.42, H - 22);
     }
@@ -343,6 +345,16 @@
       ctx.stroke();
     }
 
+    // size the box to its text, with even room on every side
+    function fitReviewer() {
+      ctx.font = "600 12px " + MONO;
+      let w = ctx.measureText("Reviewer 2").width;
+      ctx.font = "500 11px " + MONO;
+      for (const name of SCORES) w = Math.max(w, ctx.measureText("score 5 · " + name).width);
+      B.w = Math.ceil(w) + 2 * PAD;
+      B.h = 12 + 6 + 11 + 2 * PAD - 2;
+    }
+
     function reviewer() {
       const x = B.x - B.w / 2, y = B.y;
       ctx.fillStyle = "#ffffff";
@@ -354,17 +366,17 @@
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = INK;
       ctx.font = "600 12px " + MONO;
-      ctx.fillText("Reviewer 2", x + 9, y + 16);
+      ctx.fillText("Reviewer 2", x + PAD, y + PAD + 9);
       ctx.fillStyle = MUTED;
       ctx.font = "500 11px " + MONO;
       const score = state === "won" ? 5 : round + 1;
-      ctx.fillText("score " + score + " · " + SCORES[score - 1], x + 9, y + 31);
-      // how far this round's answer has come
+      ctx.fillText("score " + score + " · " + SCORES[score - 1], x + PAD, y + PAD + 9 + 17);
+      // how far this round's answer has come: a thin bar under the box
       const f = state === "won" ? 1 : progress / HP[round];
       ctx.fillStyle = RULE;
-      ctx.fillRect(x, y + B.h + 3, B.w, 2);
+      ctx.fillRect(x, y + B.h + 5, B.w, 2);
       ctx.fillStyle = INK;
-      ctx.fillRect(x, y + B.h + 3, B.w * f, 2);
+      ctx.fillRect(x, y + B.h + 5, B.w * f, 2);
     }
 
     function chough() {
@@ -529,7 +541,8 @@
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(frame);
         if (document.fonts && document.fonts.load) {
-          Promise.all([document.fonts.load(FOE_FONT), document.fonts.load("700 24px " + SANS)]).then(draw, () => {});
+          Promise.all([document.fonts.load(FOE_FONT), document.fonts.load("600 12px " + MONO), document.fonts.load("700 24px " + SANS)])
+            .then(() => { fitReviewer(); draw(); }, () => {});
         }
       },
     };
