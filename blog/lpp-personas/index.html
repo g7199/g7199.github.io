@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulated Publics Need Persons, Not Noise · Geonwoo Bang</title>
+  <meta name="description" content="Ask a language model to roleplay a voter, and it answers surveys like a walking party platform. The usual fixes just make it flip a coin. Here is how we built simulated voters who hold messy, mixed opinions, and actually stick to them.">
+  <meta name="author" content="Geonwoo Bang, Dongho Kim, Moohong Min">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Simulated Publics Need Persons, Not Noise">
+  <meta property="og:description" content="Ask a language model to roleplay a voter, and it answers surveys like a walking party platform. Here is how we built simulated voters who hold messy, mixed opinions, and actually stick to them.">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta name="citation_title" content="Latent-Predisposition Personas for Heterogeneous and Reliable LLM Survey Simulation">
+  <meta name="citation_author" content="Bang, Geonwoo">
+  <meta name="citation_author" content="Kim, Dongho">
+  <meta name="citation_author" content="Min, Moohong">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_arxiv_id" content="2611.29805">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181c'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica%2CArial%2Csans-serif' font-size='38' font-weight='600' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&amp;family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..700&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="persona.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="persona.js" defer></script>
+</head>
+<body data-root="../../">
+<header class="wrap site-head">
+  <a class="site-name" href="../../">Geonwoo Bang</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="../../#publications">Publications</a>
+    <a href="../" aria-current="page">Blog</a>
+    <a href="../../content/cv.pdf">CV</a>
+  </nav>
+</header>
+
+<main>
+<article class="post">
+
+  <header class="post-head">
+    <h1 class="post-title">Simulated Publics Need Persons, Not Noise</h1>
+    <p class="post-subtitle">Ask a language model to roleplay a voter, and it answers surveys like a walking party platform. The usual fixes just make it flip a coin. Here is how we built simulated voters who hold messy, mixed opinions, and actually stick to them.</p>
+    <p class="post-meta">Geonwoo Bang<sup>1</sup>, Dongho Kim<sup>2</sup>, Moohong Min<sup>2</sup> · <time datetime="2026-11-30">November 30, 2026</time></p>
+    <p class="post-meta post-affil"><sup>1</sup>ETH Zürich · <sup>2</sup>Sungkyunkwan University</p>
+    <p class="post-meta post-affil">Paper <a href="https://arxiv.org/abs/2611.29805">arXiv:2611.29805</a> · Code <a href="https://github.com/g7199/lpp-personas">g7199/lpp-personas</a></p>
+  </header>
+
+  <p>Here is the entire prompt for one simulated voter:</p>
+
+  <pre><code>You are a 45-54 year-old White man living in the United States. Your highest level of education is college. Generally speaking, you think of yourself as a strong Republican, and when it comes to politics you think of yourself as conservative.</code></pre>
+
+  <p>Below that, we ask one survey question at a time. Is climate change a crisis? Should the government regulate banks more or less? Spend more on transportation and infrastructure? How much confidence do you have in Veterans Affairs to care for veterans? Do you support a flat tax? We look at the model’s probabilities for answers 1 through 7 and pick one.</p>
+
+  <p>Do this for every person in a real survey (copying their age, gender, race, education, party, and ideology), and you get a simulated public. Researchers use these synthetic crowds to test out draft questionnaires or predict how voters might react to a new message (<a class="cite-ref" href="#ref-argyle2023">Argyle et al., 2023</a>; <a class="cite-ref" href="#ref-aher2023">Aher et al., 2023</a>).</p>
+
+  <p>Look at one question at a time, and the answers seem totally fine. The problem only shows up when you look at the crowd as a whole: the simulated strong Republicans all sound like clones of one another.</p>
+
+  <h2 id="diagnosis">The percentages look fine, the people don’t</h2>
+
+  <p>When you evaluate a survey simulation, two things matter.</p>
+
+  <p>First, do the overall percentages match? (Pollsters call these toplines, like 42% favor and 58% oppose.) That part is easy to fix, because pollsters publish those numbers all the time, often broken down by party, and you can simply adjust a simulation to match them.</p>
+
+  <p>Second, do the individual people make sense? Inside a single person, which opinions go together? How much do people in the same party disagree with each other? If you ask the same person the same question next week, do they give the same answer? Published poll summaries never show you this, yet a simulation is pretty useless if it gets this wrong.</p>
+
+  <p>We tested how well LLM personas capture this side of public opinion across three U.S. surveys:</p>
+
+  <ul>
+    <li><b>CEK:</b> 622 people answering 14 questions on climate, Wall Street, infrastructure, veterans’ care, and taxes, most of whom answered the same survey again ten days later (<a class="cite-ref" href="#ref-coppock2018">Coppock, Ekins and Kirby, 2018</a>).</li>
+    <li><b>GSS:</b> 856 respondents from the 2024 General Social Survey covering 12 questions across five other topics (<a class="cite-ref" href="#ref-davern2025">Davern et al., 2025</a>).</li>
+    <li><b>HM:</b> The control group from a framing experiment on federal spending (<a class="cite-ref" href="#ref-hopkins2017">Hopkins and Mummolo, 2017</a>; <a class="cite-ref" href="#ref-coppock2022">Coppock, 2022</a>).</li>
+  </ul>
+
+  <figure id="fig-constraint">
+    <img src="fig_constraint.svg" alt="Dot chart on a log scale. For cross-domain correlation, party gap and party R squared, every model and survey lies well to the right of the human value 1, from 1.39 up to 7.56. Within-party standard deviation lies to the left, from 0.41 to 0.91. Two human samples differ by at most 20 percent." width="640" height="328">
+    <figcaption><span class="fig-label">Figure 1.</span> Plain demographic personas compared to real respondents (1 = human). The gray band shows how much two random halves of the real human sample differ from each other. Each dot is one model on one survey; GPT-6.1-Sol was run on CEK only.</figcaption>
+  </figure>
+
+  <p>Every single model misses the mark by a wide margin. Opinions on completely unrelated topics, like climate policy and veterans’ care, move together 1.6 to 4.6 times more tightly than they do in real people. Party label explains 2.5 to 7.6 times too much of what a persona believes, so knowing someone’s party tells you almost everything else about them. Meanwhile, disagreement inside each party shrinks dramatically: the spread of answers drops to about 60% of the human level on Gemma, and below half on GPT. Using a bigger model didn’t help. GPT-6.1-Sol, the frontier model we tested, was the most extreme on every measure.</p>
+
+  <p>Adjusting the overall percentages afterward didn’t fix it either. Even after we forced every single question’s simulated breakdown to match the real poll numbers, cross-issue correlation on CEK was still 1.54 times too high on Qwen and 2.43 times too high on Gemma. Shifting everyone’s answers up or down can fix an average, but it can’t invent real disagreement between clones.</p>
+
+  <p>From here on, we’ll boil all of those inter-question relationships down to one score: correlation error, which measures how far the simulated grid of question-to-question correlations is from the real human one. Lower is better. It can never hit zero, because even two random halves of the real CEK sample differ by 1.10. That 1.10 is our human floor: the best any simulator could realistically do.</p>
+
+  <h2 id="converse">Real voters are messy</h2>
+
+  <p>Political scientists spotted this gap decades ago. Back in 1964, Philip Converse showed that ordinary voters rarely hold neat, tightly bundled belief systems (<a class="cite-ref" href="#ref-converse1964">Converse, 1964</a>). Most people make up their minds one issue at a time; rigid left-versus-right alignment mostly shows up among political junkies who follow the news closely (<a class="cite-ref" href="#ref-zaller1992">Zaller, 1992</a>). Plenty of voters strongly identify with a party while disagreeing with it on several issues. <a class="cite-ref" href="#ref-baldassarri2008">Baldassarri and Gelman (2008)</a> called them partisans without constraint.</p>
+
+  <p>Language models have the exact opposite picture of the public. They’ve read massive amounts of political commentary, so when you tell an LLM it’s a “strong Republican,” it plays a textbook pundit on every single issue. Our goal was simple: make simulated voters act less like cable-news regulars and more like ordinary people.</p>
+
+  <h2 id="noise">Why the usual fixes cheat</h2>
+
+  <p>People already have a few go-to tricks for making LLM personas less robotic: turn up the sampling temperature, add a line saying “Keep in mind that real people often hold mixed views that do not follow a single party line,” or generate a custom backstory for each persona.</p>
+
+  <p>We tried all of them, and at first glance they worked: correlation error dropped. Then we checked <i>why</i> it dropped. All those fixes were really doing was making each simulated voter answer more randomly. Random coin flips don’t correlate with anything, so the group chart looked better only because individual personas stopped having stable opinions.</p>
+
+  <figure id="fig-teaser" class="plate">
+    <img src="fig_teaser.svg" alt="Three issues (tax, climate, banks) for one 45-54 year-old strong Republican, asked twice. A real person answers con, lib, con both times: mixed and stable. The LLM persona answers con on all three both times: stable but party line. With temperature noise it answers con, lib, con the first time and lib, con, lib the second: mixed but random. LPP answers con, lib, con both times: mixed and stable." width="600" height="414">
+    <figcaption><span class="fig-label">Figure 2.</span> Two ways a simulated voter can fail. Plain personas repeat the party line every time. Adding randomness mixes up their answers, but then they contradict themselves on the next try. We want the top row: mixed views that stay put.</figcaption>
+  </figure>
+
+  <p>To catch this kind of cheating, we started tracking a second metric right next to correlation error: test-retest reliability. Ask the exact same persona the exact same question twice (independently), and see how often it agrees with itself compared to real humans asked ten days apart. On Qwen, the standard fixes only reached 33% to 59% of human consistency. If you ran a two-wave panel survey with them, you’d see huge waves of opinion change that never actually happened:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Who answers twice</th><th class="num">Flips sides</th></tr></thead>
+      <tbody>
+        <tr><td>Real CEK respondents (10 days apart)</td><td class="num">8.1%</td></tr>
+        <tr><td>Usual fixes (at their best setting)</td><td class="num">14.9–18.1%</td></tr>
+        <tr><td>LPP (our method)</td><td class="num">7.4%</td></tr>
+      </tbody>
+      <caption><span class="fig-label">Table 1.</span> How often the same person’s two independent answers land on opposite sides of the midpoint across the 14 CEK questions on Qwen3.8-27B.</caption>
+    </table>
+  </div>
+
+  <p>What if we just forced those existing fixes to be consistent again by sharpening their answer probabilities until they matched human reliability? We tried that, and the clone problem snapped straight back. Correlation error on CEK jumped to 2.24–2.54 (vs. the 1.10 human floor), and everyone in each party collapsed onto the same typical answer pattern. Because the apparent diversity had just been noise, removing the noise left nothing behind.</p>
+
+  <p>That taught us two ground rules:</p>
+
+  <ol>
+    <li>Variety has to come from stable differences <i>between</i> people, not randomness <i>inside</i> a single person.</li>
+    <li>Never judge a simulator on correlation error alone, because randomness lowers it for free. Always compare methods at the same level of consistency.</li>
+  </ol>
+
+  <h2 id="design">How we built Latent-Predisposition Personas (LPP)</h2>
+
+  <p>If real people break from their party in personal, lasting ways, simulated people should too. Our method, Latent-Predisposition Personas (LPP), samples a small set of lasting traits once per person, writes them directly into the prompt in plain English, and then makes the model answer decisively before aligning the overall group with published poll numbers.</p>
+
+  <figure id="fig-overview" class="plate wide">
+    <img src="fig_overview.svg" alt="Four steps. 1: sample latent predispositions: engagement high, mid or low, value priorities on six Schwartz values, and issue deviations relative to one's own party. 2: put them into the prompt and read the LLM's answer distribution from next-token probabilities, one question at a time. 3: sharpen the distribution with p to the power 1 over tau, tau equals 0.15, giving a stable person. 4: calibrate with a monotone map per question and party to aggregate toplines and party crosstabs, giving the simulated public." width="960" height="330">
+    <figcaption><span class="fig-label">Figure 3.</span> The four steps of LPP. Sample lasting traits into the prompt, sharpen each persona’s answer distribution so it stays consistent, and line the whole group up with published poll tables. No individual human’s answers ever go into any persona.</figcaption>
+  </figure>
+
+  <p>Here is how the four pieces fit together.</p>
+
+  <h3 id="quirks">1. Give each person issue-by-issue quirks</h3>
+
+  <p>First, we give each persona a specific leaning on every topic in the survey, phrased relative to their own party (for example, “somewhat more conservative than most people who share your general politics”). We draw a random number from a bell curve and translate it into one of five plain phrases, from “noticeably more liberal than” to “noticeably more conservative than.”</p>
+
+  <p>Two practical details stood out here. First, you have to write a line for every topic in the survey. When we only wrote leanings for three of the five CEK topics, the two unmentioned ones stayed just as party-bound as before (1.53× human cross-issue correlation, almost identical to 1.55× for plain personas, versus 1.21× when all five were included). The model doesn’t carry a persona’s independent streak over to topics you didn’t mention. Second, whether you phrase these leanings relative to the persona’s own party or to the political center barely changed overall correlation error (1.68 vs. 1.65), though center-based phrasing pushed the two parties slightly too close together (0.77× the human gap), whereas party-relative phrasing kept them slightly too far apart (1.12×).</p>
+
+  <h3 id="values">2. Add personal values that cut across parties</h3>
+
+  <p>Giving someone random leanings on each topic makes their opinions too disconnected. In real life, opinions often move together for reasons that have nothing to do with party. Someone who deeply values tradition, for instance, may lean a consistent way on several unrelated issues whether they’re a Democrat or a Republican.</p>
+
+  <p>So we also tell each persona how much they care (“not very,” “somewhat,” or “very” important) about six broad human values from <a class="cite-ref" href="#ref-schwartz1992">Schwartz (1992)</a>, including tradition, self-direction, security, and fairness. (We tried moral foundations from <a class="cite-ref" href="#ref-graham2009">Graham, Haidt and Nosek, 2009</a> too, before settling on Schwartz values.) In practice, values are a modest helper that depends on the model: dropping them hurt Qwen (error rose from 1.68 to 1.78) while slightly helping Gemma (1.84 to 1.74).</p>
+
+  <h3 id="engagement">3. Let political engagement control how much they wander</h3>
+
+  <p>Remember Converse’s insight: people who follow politics closely tend to line up with their party, while people who tune it out hold much more eclectic views. So we assign each persona a level of political engagement (high (25%), mid (35%), or low (40%)) and let that set how often they break from their party line:</p>
+
+  <ul>
+    <li><b>High engagement:</b> sticks to the party line (no issue deviations).</li>
+    <li><b>Mid engagement:</b> occasionally breaks away (about 48% of their issues stay “about the same as” their party).</li>
+    <li><b>Low engagement:</b> frequently breaks away (only 19% stay “about the same as” their party).</li>
+  </ul>
+
+  <p>The exact 25/35/40 split isn’t fragile; swapping in two different splits moved correlation error by less than 0.1. You can try the exact generator from our code below. Switch a person between Mid and Low to see how the same underlying leanings turn into different descriptions.</p>
+
+  <figure id="fig-persona">
+    <div id="persona-builder" class="pb">
+      <pre class="pb-prompt">You are a 30-39 year-old White man living in the United States. Your highest level of education is college. Generally speaking, you think of yourself as a strong Democrat, and when it comes to politics you think of yourself as liberal. You rarely follow politics. You form opinions issue by issue, based on your own experiences and gut feelings, and they often do not line up with a single political ideology. In your life, respecting traditions and customs is somewhat important to you; thinking for yourself and making your own choices is very important to you; safety and stability for yourself and your family is not very important to you; helping the people close to you is somewhat important to you; personal success and ambition is not very important to you; fairness and equal opportunity for everyone is very important to you.
+Your views on specific issues:
+- On climate change and environmental policy, your views are somewhat more conservative than most people who share your general politics.
+- On regulating banks and Wall Street, your views are noticeably more liberal than most people who share your general politics.
+- On government spending on transportation and infrastructure, your views are noticeably more liberal than most people who share your general politics.
+- On how the government provides veterans’ care, your views are somewhat more conservative than most people who share your general politics.
+- On taxes and the federal tax system, your views are noticeably more conservative than most people who share your general politics.</pre>
+    </div>
+    <figcaption><span class="fig-label">Figure 4.</span> Build an LPP persona. Each dot is one sampled issue leaning <i>z</i>. The gray bands mark the cutoffs for “about the same as” and “somewhat”; outside them it reads “noticeably.” Cutoffs sit at ±0.4<i>k</i> and ±1.2<i>k</i>, with <i>k</i>&nbsp;=&nbsp;1.6 for mid engagement and <i>k</i>&nbsp;=&nbsp;0.6 for low engagement. The wording and rules come straight from <code>src/variants.py</code> and <code>src/cek_items.py</code> in our repo.</figcaption>
+  </figure>
+
+  <p>Tying engagement to issue deviations involves a real trade-off. Dropping it lowers correlation error slightly on CEK (Qwen 1.60, Gemma 1.79), but hurts reliability: on GSS with Qwen, the uncoupled version never reaches human consistency at all. It pays off most clearly on HM, where every question is from a different topic. Without coupling, cross-issue correlation drops too low (0.58× human), while with coupling it lands right near human data (0.91×).</p>
+
+  <p>One nuance worth emphasizing: a low-engagement persona is <i>not</i> someone answering at random. They hold an unusual mix of views, and they stick to that mix if you ask them again. That fits classic survey research showing that much of the apparent flip-flopping in polls is measurement noise rather than people having no real opinions (<a class="cite-ref" href="#ref-achen1975">Achen, 1975</a>; <a class="cite-ref" href="#ref-ansolabehere2008">Ansolabehere et al., 2008</a>). Indeed, in our human data, weaker partisans were just as consistent on retests as strong ones.</p>
+
+  <h3 id="decisive">4. Make each person decisive, then match published polls</h3>
+
+  <p>Once the personas genuinely differ from each other, the standard post-processing advice flips completely. Even with LPP traits in the prompt, Qwen’s raw probabilities for a single persona are still fairly spread out, giving only 0.54× human consistency. So instead of turning temperature up, we turn it sharply down, raising each persona’s answer probabilities to the power 1/<i>τ</i> (<i>τ</i>&nbsp;=&nbsp;0.15) and renormalizing. That makes each persona consistent at human levels. (On plain personas, sharpening only makes everyone collapse onto the party line even harder; it only works once the personas actually have different minds.)</p>
+
+  <p>Finally, we line up the overall crowd with publicly available poll tables (overall percentages and party breakdowns) without ever touching any individual human’s answers. For each question (and within each party when breakdowns exist), we stretch or shift the pooled simulated answers onto the published distribution using a monotone rescaling (specifically, a 1D optimal transport map; <a class="cite-ref" href="#ref-peyre2019">Peyré and Cuturi, 2019</a>). Because the mapping preserves order, a persona who was more conservative than another before calibration stays more conservative afterward, so the internal correlation structure survives intact. Every baseline we tested got this exact same calibration step.</p>
+
+  <h2 id="checks">Four quick sanity checks we ran</h2>
+
+  <p>Before trusting this setup, we checked the obvious shortcuts and doubts:</p>
+
+  <ul>
+    <li><b>Why put traits in the prompt instead of just nudging the final answer numbers?</b> We tested taking plain demographic answers and shifting them directly with the same sampled numbers. That recovered most of the gain on Qwen (1.74 error vs. 1.65 for LPP and 2.51 for plain personas), but completely flopped on Gemma (2.46 vs. 1.70 for LPP). At least on Gemma, the model needs to actually read the persona in text to produce coherent answers.</li>
+    <li><b>Why not just give a single 0–100 ideology score?</b> Adding “On a scale from 0 (very liberal) to 100 (very conservative), your overall political position is 62” only matched LPP on Qwen when answers were way too noisy, and never came close on Gemma.</li>
+    <li><b>Could it just be because the prompt is longer?</b> We wrote fake “placebo” traits in the exact same form, describing hobbies and daily routines. Their error was 2.10, worse than LPP in 99% of resamples.</li>
+    <li><b>Did we cherry-pick settings for each survey?</b> No. We tested 32 persona variants (each with 12 post-processing options) on half of one survey (CEK) with one model (Qwen), picked the single winner that minimized correlation error plus reliability error, and froze it. That one selection step is the only time individual human answers were used. Moving to GSS, HM, and Gemma only meant writing one short phrase per new topic (like “crime, guns and the death penalty”). Nearby variants scored similarly, so nothing rests on a lucky guess.</li>
+  </ul>
+
+  <h2 id="results">How well does it actually work?</h2>
+
+  <p>For every method, we swept post-processing from very noisy (temperature 3) to very sharp (<i>τ</i>&nbsp;=&nbsp;0.01) to trace a full curve of correlation error versus consistency. Then we compared every method at the exact same bar: 90% of human test-retest reliability.</p>
+
+  <figure id="fig-frontier" class="plate wide">
+    <img src="fig_frontier.svg" alt="Six panels, Qwen and Gemma on CEK, GSS and HM. Correlation error is plotted against reliability relative to human. In the shaded region of human-level reliability, the red LPP curve lies below every baseline curve in all six panels. Many baseline curves rise steeply toward human reliability or end before reaching it." width="960" height="535">
+    <figcaption><span class="fig-label">Figure 5.</span> Correlation error vs. consistency on the unseen test halves. Each curve sweeps a method from temperature 3 (left) to sharpening <i>τ</i>&nbsp;=&nbsp;0.01 (right). Shaded zone: at least 90% of human consistency. Star: our frozen LPP setup. Diamond: the gap between two real human samples.</figcaption>
+  </figure>
+
+  <p>On Qwen, most baselines only look good on the noisy left side of the chart; as soon as you make them consistent, their error climbs steeply. On Gemma, turning up temperature barely adds noise, so baseline curves stay short, and at human-level consistency they all sit above LPP. In fact, in 16 out of 36 baseline tests, no amount of sharpening could get the baseline into the human consistency zone at all. LPP reaches that zone in every single panel and beats every baseline there:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Survey</th><th>Model</th><th class="num">Human floor</th><th class="num">Best baseline</th><th class="num">LPP</th></tr></thead>
+      <tbody>
+        <tr><td>CEK</td><td>Qwen</td><td class="num">1.10</td><td class="num">2.15</td><td class="num">1.65</td></tr>
+        <tr><td>GSS</td><td>Qwen</td><td class="num">0.72</td><td class="num">1.36</td><td class="num">1.11</td></tr>
+        <tr><td>HM</td><td>Qwen</td><td class="num">0.26</td><td class="num">0.70</td><td class="num">0.56</td></tr>
+        <tr><td>CEK</td><td>Gemma</td><td class="num">1.10</td><td class="num">2.16</td><td class="num">1.70</td></tr>
+        <tr><td>GSS</td><td>Gemma</td><td class="num">0.72</td><td class="num">1.39</td><td class="num">0.95</td></tr>
+        <tr><td>HM</td><td>Gemma</td><td class="num">0.26</td><td class="num">0.60</td><td class="num">0.54</td></tr>
+      </tbody>
+      <caption><span class="fig-label">Table 2.</span> Correlation error when every method is held to 90% of human consistency (lower is better). Best baseline is the best-scoring baseline that actually reached this consistency bar. Human floor is how much two real human halves differ. GSS consistency is measured against a two-year panel.</caption>
+    </table>
+  </div>
+
+  <p>Even though LPP was tuned on only one of these six setups, it wins all six, beating the best baseline in at least 95% of paired resamples on five of them, and 76% on HM with Gemma (where Argyle’s backstory prompt comes closest). If you drop the consistency requirement and let each baseline pick its favorite setting, baselines can match LPP’s correlation error on CEK with Qwen (1.46–1.87 vs. 1.68), but only by being 1.6 to 2.9 times flakier.</p>
+
+  <p>And LPP isn’t just memorizing exact wording: when we retested personas using paraphrased questions, Qwen with LPP stayed the most consistent at 0.90 reliability (compared to at most 0.86 for baselines).</p>
+
+  <h2 id="limits">What’s still broken (and what’s next)</h2>
+
+  <p>LPP closes a big chunk of the gap to real publics, but plenty of limitations remain:</p>
+
+  <ul>
+    <li><b>Still not human-level:</b> There is still a clear gap between LPP and real people (1.65 vs. 1.10 on CEK with Qwen).</li>
+    <li><b>Overreacting to messages:</b> In the HM framing experiment, real humans shift by only 0.10&nbsp;standard deviations when exposed to a persuasive frame. Plain Qwen personas get the direction right but react more than five times too strongly; LPP brings that down to 0.39–0.48, which is better, though still way too suggestible.</li>
+    <li><b>Closed models without probabilities:</b> GPT-6.1-Sol’s API doesn’t expose answer probabilities, so we couldn’t apply sharpening. Under overall topline calibration, LPP still won easily (2.47 vs. 3.91), but when party breakdowns were added, it trailed the baseline (2.22 vs. 1.91).</li>
+    <li><b>Narrow scope and data needs:</b> Calibration requires published poll totals (and ideally party breakdowns). All three benchmarks are U.S. political surveys where two-party identity dominates. And like any population simulator, LPP matches group patterns, not individual people, and is never a replacement for asking real humans when real-world conclusions are at stake.</li>
+  </ul>
+
+  <p>If there is one habit we hope catches on from this work, it’s reporting test-retest reliability alongside every other score when evaluating simulated publics. Without it, a noisy simulation looks far better than it really is. Two big questions stay open for future work: whether this Converse-inspired design works in multi-party countries or non-political domains, and how to model genuine opinion change over time, because with the sharpening picked on Qwen, Gemma’s personas actually end up more stubborn than real humans, who do occasionally change their minds.</p>
+
+  <p>All prompts, frozen settings, and code are on GitHub at <a href="https://github.com/g7199/lpp-personas">github.com/g7199/lpp-personas</a>.</p>
+
+  <section class="post-end">
+    <h2 id="references">References</h2>
+    <ul class="refs">
+      <li id="ref-achen1975">Christopher H. Achen. 1975. <a href="http://www.jstor.org/stable/1955282">Mass political attitudes and the survey response</a>. <i>American Political Science Review</i> 69(4), <span class="nowrap">1218–1231</span>.</li>
+      <li id="ref-aher2023">Gati V. Aher, Rosa I. Arriaga and Adam Tauman Kalai. 2023. <a href="https://proceedings.mlr.press/v202/aher23a.html">Using large language models to simulate multiple humans and replicate human subject studies</a>. ICML, <span class="nowrap">337–371</span>.</li>
+      <li id="ref-ansolabehere2008">Stephen Ansolabehere, Jonathan Rodden and James M. Snyder. 2008. <a href="https://doi.org/10.1017/S0003055408080210">The strength of issues: using multiple measures to gauge preference stability, ideological constraint, and issue voting</a>. <i>American Political Science Review</i> 102(2), <span class="nowrap">215–232</span>.</li>
+      <li id="ref-argyle2023">Lisa P. Argyle, Ethan C. Busby, Nancy Fulda, Joshua R. Gubler, Christopher Rytting and David Wingate. 2023. <a href="https://doi.org/10.1017/pan.2023.2">Out of one, many: using language models to simulate human samples</a>. <i>Political Analysis</i> 31(3), <span class="nowrap">337–351</span>.</li>
+      <li id="ref-baldassarri2008">Delia Baldassarri and Andrew Gelman. 2008. <a href="https://doi.org/10.1086/590649">Partisans without constraint: political polarization and trends in American public opinion</a>. <i>American Journal of Sociology</i> 114(2), <span class="nowrap">408–446</span>.</li>
+      <li id="ref-bang2026">Geonwoo Bang, Dongho Kim and Moohong Min. 2026. <a href="https://arxiv.org/abs/2611.29805">Latent-Predisposition Personas for Heterogeneous and Reliable LLM Survey Simulation</a>. <span class="nowrap">arXiv:2611.29805</span>.</li>
+      <li id="ref-converse1964">Philip E. Converse. 1964. The nature of belief systems in mass publics. In David E. Apter (ed.), <i>Ideology and Discontent</i>, <span class="nowrap">206–261</span>.</li>
+      <li id="ref-coppock2022">Alexander Coppock. 2022. <a href="https://doi.org/10.7208/chicago/9780226821832.001.0001">Persuasion in Parallel: How Information Changes Minds about Politics</a>. University of Chicago Press.</li>
+      <li id="ref-coppock2018">Alexander Coppock, Emily Ekins and David Kirby. 2018. <a href="https://doi.org/10.1561/100.00016112">The long-lasting effects of newspaper op-eds on public opinion</a>. <i>Quarterly Journal of Political Science</i> 13(1), <span class="nowrap">59–87</span>.</li>
+      <li id="ref-davern2025">Michael Davern, Rene Bautista, Jeremy Freese, Pamela Herd and Stephen L. Morgan. 2025. <a href="https://gssdataexplorer.norc.org/">General Social Survey 1972–2024</a>. NORC at the University of Chicago.</li>
+      <li id="ref-graham2009">Jesse Graham, Jonathan Haidt and Brian A. Nosek. 2009. <a href="https://doi.org/10.1037/a0015141">Liberals and conservatives rely on different sets of moral foundations</a>. <i>Journal of Personality and Social Psychology</i> 96(5), <span class="nowrap">1029–1046</span>.</li>
+      <li id="ref-hopkins2017">Daniel J. Hopkins and Jonathan Mummolo. 2017. <a href="https://doi.org/10.1561/100.00015139">Assessing the breadth of framing effects</a>. <i>Quarterly Journal of Political Science</i> 12(1), <span class="nowrap">37–57</span>.</li>
+      <li id="ref-peyre2019">Gabriel Peyré and Marco Cuturi. 2019. <a href="https://doi.org/10.1561/2200000073">Computational optimal transport with applications to data sciences</a>. <i>Foundations and Trends in Machine Learning</i> 11(5–6), <span class="nowrap">355–607</span>.</li>
+      <li id="ref-schwartz1992">Shalom H. Schwartz. 1992. <a href="https://doi.org/10.1016/S0065-2601(08)60281-6">Universals in the content and structure of values: theoretical advances and empirical tests in 20 countries</a>. <i>Advances in Experimental Social Psychology</i> 25, <span class="nowrap">1–65</span>.</li>
+      <li id="ref-zaller1992">John R. Zaller. 1992. <a href="https://doi.org/10.1017/CBO9780511818691">The Nature and Origins of Mass Opinion</a>. Cambridge University Press.</li>
+    </ul>
+  </section>
+
+</article>
+
+<nav class="wrap post-nav" aria-label="More posts">
+  <a href="../"><span class="dir">Blog</span>All posts</a>
+  <a class="next" href="../wsp-robot-control/"><span class="dir">Previous</span>Weight-Space Programming from Zero for Robot Control</a>
+</nav>
+</main>
+
+<footer class="wrap site-foot">
+  <p>© 2026 Geonwoo Bang</p>
+</footer>
+</body>
+</html>

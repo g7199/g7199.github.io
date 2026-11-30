@@ -464,6 +464,12 @@
       "date": "2026-11-11",
       "url": "blog/wsp-robot-control/",
       "summary": "No reward, only a goal sentence: over 100 generations GPT-6 Astra wrote a simulated Go1’s walking controller as plain numbers, starting from all zeros. Its velocity error on a hidden test fell from 0.797 to about 0.22 m/s."
+    },
+    {
+      "title": "Simulated Publics Need Persons, Not Noise",
+      "date": "2026-11-30",
+      "url": "blog/lpp-personas/",
+      "summary": "Given a voter’s profile, a language model answers a survey like a party loyalist: unrelated issues come out 1.6–4.6 times as correlated as in real people. Adding noise hides this but makes the answers unstable. How we designed personas that disagree stably instead, and what each design choice cost."
     }
   ]
 }

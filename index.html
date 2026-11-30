@@ -68,7 +68,9 @@
   <section class="sec" id="news">
     <h2>News</h2>
     <!-- render:news -->
-    <ul class="list news" data-render="news"><li>Two papers accepted to WSDM 2027. <span class="meta">Nov 2026</span></li>
+    <ul class="list news" data-render="news"><li>One new preprint available on arXiv. <span class="meta">Nov 2026</span></li>
+<li></li>
+<li>Two papers accepted to WSDM 2027. <span class="meta">Nov 2026</span></li>
 <li>Started my MSc in Data Science at ETH Zürich. <span class="meta">Sep 2026</span></li>
 <li>One paper accepted to CIKM 2026. <span class="meta">Aug 2026</span></li>
 <li>Graduated summa cum laude from Sungkyunkwan University. <span class="meta">Feb 2026</span></li></ul>
@@ -92,40 +94,49 @@
 <label class="more" for="abs-1">Abstract</label></p>
 <div class="more-body"><a href="content/images/whose-fairness-overview.png"><img src="content/images/whose-fairness-overview.png" alt="Overview figure" loading="lazy"></a>
 <p>Exposure fairness is computed rather than observed. Every metric weights ranks through an examination curve, conventionally treated as one known measurement instrument. AI agents break that premise. In a bias-controlled study of eight LLMs across six families, agent readers exhibit distinct positional curves, including mild primacy, near-flat behavior, mid-list humps, and reversed primacy. None can stand in for a single human model. The difficulty is not one uncertain curve but several realized at once, so the instrument is set-valued and exposure fairness is only partially identified. Standard existence-style auditing then fails: a ranking can be certified by some plausible curve while every realized reader is treated unfairly. On one workload, calibrating to the human curve leaves the worst-served agent reader worse off than no intervention at all. We characterize this failure, show that the exact worst case and certificate expiry are computable from the set, and derive a min–max robust ranking policy as one linear program. Across four domains, an oracle told the realized curve still pays about a quarter of the fairness premium, the rest being the price of serving all readers at once, while robustness costs at most 0.005 NDCG beyond human-calibrated fairness. The residual ambiguity falls on individual providers. For 27–73% of the top-15, even the direction of exposure harm is unidentified, yet a group-level audit averages that disagreement away. On LastFM, changing the aggregation level produces a thirty-fold gap.</p></div></li>
-<li class="pub"><h3 class="pub-title">EVOL: Simulator-Guided Evolutionary Expert Synthesis for Deployment-Free Learning Path Recommendation</h3>
+<li class="pub"><h3 class="pub-title">Latent-Predisposition Personas for Heterogeneous and Reliable LLM Survey Simulation</h3>
 <p class="pub-authors"><span class="me">Geonwoo Bang</span>, Dongho Kim, Moohong Min</p>
 <input class="more-toggle" type="checkbox" id="abs-2">
+<p class="pub-meta"><span class="venue">Arxiv Preprint, 2026</span>
+<a href="https://arxiv.org/abs/2611.29805">arXiv</a>
+<a href="https://github.com/g7199/lpp-personas">Code</a>
+<label class="more" for="abs-2">Abstract</label></p>
+<div class="more-body"><a href="content/images/photo-mwuu9s5psw7.jpg"><img src="content/images/photo-mwuu9s5psw7.jpg" alt="Overview figure" loading="lazy"></a>
+<p>LLM personas are used to simulate survey publics, which should reproduce not only answer distributions but also within-person coherence and stability. Drawing on mass belief systems research, we show that persona-conditioned LLMs produce over-constrained publics. Across three model families and three U.S. surveys, opinions on unrelated issues are 1.6-4.6 times as correlated as among humans, and party identification explains 2.5-7.6 times as much answer variance. Common remedies (temperature, diversity instructions, backstories) weaken these correlations by making answers more random. On Qwen, their ten-day test-retest reliability falls to 33-59% of the human level, and when made consistent they lose correlation fit. We propose Latent-Predisposition Personas (LPP), whose persons differ stably, not randomly. Each persona receives political engagement, value priorities, and party-relative issue deviations that grow as engagement falls. Answers are sharpened and calibrated to toplines and party crosstabs. At selected operating points, LPP is never significantly worse than any baseline and far more reliable. At matched human-level reliability, it has the lowest correlation error in all six model-survey combinations, also at a lower target. Errors still exceed those between human samples, and gains on framing effects and a frontier closed model are partial.</p></div></li>
+<li class="pub"><h3 class="pub-title">EVOL: Simulator-Guided Evolutionary Expert Synthesis for Deployment-Free Learning Path Recommendation</h3>
+<p class="pub-authors"><span class="me">Geonwoo Bang</span>, Dongho Kim, Moohong Min</p>
+<input class="more-toggle" type="checkbox" id="abs-3">
 <p class="pub-meta"><span class="venue">CIKM 2026</span>
 <a href="https://arxiv.org/pdf/2610.03273">PDF</a>
 <a href="https://arxiv.org/abs/2610.03273">arXiv</a>
-<label class="more" for="abs-2">Abstract</label></p>
+<label class="more" for="abs-3">Abstract</label></p>
 <div class="more-body"><a href="content/images/evol-overview.svg"><img src="content/images/evol-overview.svg" alt="Overview figure" loading="lazy"></a>
 <p>Reinforcement learning (RL) for learning path recommendation (LPR) faces two coupled obstacles. First, the policy must commit to a sequence of L concepts without intermediate feedback, producing a combinatorial search space that grows super-exponentially with L and provides reward only at the final step. Second, expert learning paths would be the natural cure for sparse-reward RL, but they do not exist in educational data, because student logs record what learners did, not what they should have done. We address both obstacles by importing a recipe from simulator-based demonstration learning in robotics: the knowledge tracing simulator is used both to synthesize per-learner expert demonstrations through evolutionary search and to train a deployment-free policy that distills these demonstrations into a feed-forward learner. Our framework, EVOL, instantiates this pipeline with an asymmetric actor-critic where the actor commits to deployment-realistic blind planning while the critic exploits the privileged simulator state during training. Across three datasets (ASSIST15, Junyi, and EdNet; 39-189 concepts) and path lengths L = 5, 10, and 20, EVOL surpasses 8 baselines spanning heuristic, sequential, RL, graph-enhanced RL, and LLM-enhanced methods. We further compare three imitation strategies (BC, AWR, and DAPG) and show that final performance is governed by the quality of evolutionary experts rather than by the particular imitation objective.</p></div></li>
 <li class="pub"><h3 class="pub-title">ReForest: Interpretability Meets Reasoning in Isolation Forest</h3>
 <p class="pub-authors">Juyoung Seo, <span class="me">Geonwoo Bang</span>, Dongho Kim, Moohong Min</p>
-<input class="more-toggle" type="checkbox" id="abs-3">
+<input class="more-toggle" type="checkbox" id="abs-4">
 <p class="pub-meta"><span class="venue">PAKDD 2026</span>
 <a href="https://arxiv.org/pdf/2610.37316">PDF</a>
 <a href="https://arxiv.org/abs/2610.37316">arXiv</a>
 <a href="https://doi.org/10.1007/978-981-92-1468-6_45">DOI</a>
-<label class="more" for="abs-3">Abstract</label></p>
+<label class="more" for="abs-4">Abstract</label></p>
 <div class="more-body"><a href="content/images/reforest-overview.png"><img src="content/images/reforest-overview.png" alt="Overview figure" loading="lazy"></a>
 <p>Statistical anomaly detection methods like Isolation Forest are efficient but suffer from a critical semantic gap. They identify numerical rarities but fail to understand the contextual meaning of data, often missing subtle, context-dependent anomalies. Conversely, Large Language Models possess strong semantic reasoning capabilities but are prohibitively expensive and slow for large-scale deployment. To bridge this gap, we propose ReForest, a novel framework that synergizes the statistical efficiency of Isolation Forest with the reasoning power of LLMs. ReForest transforms the latent decision paths of Isolation Forest into natural-language explanations, enabling an LLM to refine anomaly detection through an uncertainty-aware dynamic ensemble. This approach allows the model to adaptively weigh statistical and semantic signals based on uncertainty-driven instance-level confidence. Extensive experiments on four real-world datasets (Healthcare, Finance) demonstrate that ReForest significantly outperforms baselines, achieving an average 21% improvement in Recall and a 10% gain in F1-score. Our framework not only improves detection performance but also enhances model transparency by grounding semantic narratives in statistical evidence, providing interpretable rationales essential for high-stakes decision-making.</p></div></li>
 <li class="pub"><h3 class="pub-title">Adaptive PII Detection via Evolutionary Orchestration and Multi-Agent Debate</h3>
 <p class="pub-authors"><span class="me">Geonwoo Bang</span>, Dongho Kim, Damin Kim, Moohong Min</p>
-<input class="more-toggle" type="checkbox" id="abs-4">
+<input class="more-toggle" type="checkbox" id="abs-5">
 <p class="pub-meta"><span class="venue">PAKDD 2026</span>
 <a href="https://doi.org/10.1007/978-981-92-1947-6_42">DOI</a>
-<label class="more" for="abs-4">Abstract</label></p>
+<label class="more" for="abs-5">Abstract</label></p>
 <div class="more-body"><a href="content/images/pii-overview.svg"><img src="content/images/pii-overview.svg" alt="Overview figure" loading="lazy"></a>
 <p>The definition of Personally Identifiable Information (PII) is fluid across legal jurisdictions and domain-specific schemas. Consequently, static Named Entity Recognition (NER) models often become brittle on heterogeneous datasets, while monolithic prompts suffer from attention degradation and hallucination when extracting extensive entity taxonomies. In this work, we propose a novel framework that reframes PII detection as a dynamic alignment problem rather than a static classification task. Our system features a Schema-Agnostic Orchestrator that dynamically decomposes target labels into semantic clusters, coupled with an Evolutionary Prompt Optimizer that automates the refinement of agent instructions using k-shot feedback. Furthermore, we integrate an uncertainty-aware debate protocol to resolve inter-agent conflicts through deliberative reasoning. Experiments on Nemotron-PII, AI4Privacy benchmarks (pii-masking-200k and open-pii-masking-500k) demonstrate that our adaptive system achieves competitive or superior performance against larger static baselines despite its smaller parameter footprint, establishing a new state-of-the-art in zero-shot PII adaptation.</p></div></li>
 <li class="pub"><h3 class="pub-title">Transforming User-Defined Criteria into Explainable Indicators with an Integrated LLM-AHP System</h3>
 <p class="pub-authors"><span class="me">Geonwoo Bang</span>, Dongho Kim, Moohong Min</p>
-<input class="more-toggle" type="checkbox" id="abs-5">
+<input class="more-toggle" type="checkbox" id="abs-6">
 <p class="pub-meta"><span class="venue">arXiv 2025</span>
 <a href="https://arxiv.org/pdf/2601.05267">PDF</a>
 <a href="https://arxiv.org/abs/2601.05267">arXiv</a>
-<label class="more" for="abs-5">Abstract</label></p>
+<label class="more" for="abs-6">Abstract</label></p>
 <div class="more-body"><a href="content/images/uniscore-overview.png"><img src="content/images/uniscore-overview.png" alt="Overview figure" loading="lazy"></a>
 <p>Evaluating complex texts across domains requires converting user defined criteria into quantitative, explainable indicators, which is a persistent challenge in search and recommendation systems. Single prompt LLM evaluations suffer from complexity and latency issues, while criterion specific decomposition approaches rely on naive averaging or opaque black-box aggregation methods. We present an interpretable aggregation framework combining LLM scoring with the Analytic Hierarchy Process. Our method generates criterion specific scores via LLM as judge, measures discriminative power using Jensen Shannon distance, and derives statistically grounded weights through AHP pairwise comparison matrices. Experiments on Amazon review quality assessment and depression related text scoring demonstrate that our approach achieves high explainability and operational efficiency while maintaining comparable predictive power, making it suitable for real time latency sensitive web services.</p></div></li></ol>
     <!-- /render:publications -->
@@ -134,7 +145,9 @@
   <section class="sec" id="blog">
     <h2>Blog</h2>
     <!-- render:posts -->
-    <ul class="list posts" data-render="posts"><li><a class="post-link" href="blog/wsp-robot-control/">Weight-Space Programming from Zero for Robot Control</a> <span class="meta"><time datetime="2026-11-11">Nov 11, 2026</time></span>
+    <ul class="list posts" data-render="posts"><li><a class="post-link" href="blog/lpp-personas/">Simulated Publics Need Persons, Not Noise</a> <span class="meta"><time datetime="2026-11-30">Nov 30, 2026</time></span>
+<p class="sum">Given a voter’s profile, a language model answers a survey like a party loyalist: unrelated issues come out 1.6–4.6 times as correlated as in real people. Adding noise hides this but makes the answers unstable. How we designed personas that disagree stably instead, and what each design choice cost.</p></li>
+<li><a class="post-link" href="blog/wsp-robot-control/">Weight-Space Programming from Zero for Robot Control</a> <span class="meta"><time datetime="2026-11-11">Nov 11, 2026</time></span>
 <p class="sum">No reward, only a goal sentence: over 100 generations GPT-6 Astra wrote a simulated Go1’s walking controller as plain numbers, starting from all zeros. Its velocity error on a hidden test fell from 0.797 to about 0.22 m/s.</p></li></ul>
     <!-- /render:posts -->
   </section>
