@@ -13,6 +13,8 @@
 | `blog/_template/` | 새 글을 시작하는 템플릿 (검색 제외, 어디에서도 링크하지 않음) |
 | `assets/site.css` | 모든 페이지의 스타일. 색은 맨 위 `:root` 변수. 밝은 화면만 있습니다(시스템이 어두운 모드여도 밝게) |
 | `assets/site.js` | data.json으로 홈과 블로그 목록의 내용 블록을 다시 그리는 코드 |
+| `assets/toc.js` | 홈 섹션 목록: 지금 읽는 섹션 표시, 좁은 화면에서 위쪽 띠 보이기 |
+| `assets/chough.js` | 홈 이스터에그: 사진 속 새(연구 동료)와 미니게임 Rebuttal. 난이도는 맨 위 `HP`, `LIVES` |
 | `content/data.json` | 홈과 블로그 목록에 나오는 모든 내용 (편집 페이지가 이 파일을 고칩니다) |
 | `content/cv.pdf`, `content/images/` | CV와 논문 그림 |
 | `tools/build_home.py` | data.json으로 `index.html`, `blog/index.html`의 내용 블록을 다시 쓰는 스크립트 (파이썬 표준 라이브러리만) |

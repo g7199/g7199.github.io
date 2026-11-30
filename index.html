@@ -15,12 +15,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&amp;family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..700&amp;display=swap">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
+  <script src="assets/toc.js" defer></script>
+  <script src="assets/chough.js" defer></script>
 </head>
 <body data-root="">
 <!-- The blocks between render comments come from content/data.json: tools/build_home.py writes
      them here, and assets/site.js rebuilds them in the browser. Edit data.json (or admin.html),
      not these blocks. -->
-<header class="wrap site-head site-head-home">
+<header class="wrap wrap-home site-head site-head-home">
   <nav class="site-nav" aria-label="Site">
     <a href="#publications">Publications</a>
     <a href="blog/">Blog</a>
@@ -28,7 +30,28 @@
   </nav>
 </header>
 
-<main class="wrap">
+<!-- Wide screens: the portrait and the section list on the left (the list stays in view while
+     scrolling), the text column on the right. Narrow screens: the portrait above the intro, and the
+     section list as a strip at the top once the intro has scrolled away (assets/toc.js). -->
+<div class="wrap wrap-home home">
+  <figure class="portrait">
+    <img class="portrait-photo" src="content/images/portrait-720.jpg" srcset="content/images/portrait-720.jpg 720w, content/images/portrait-1200.jpg 1200w" sizes="(min-width: 80rem) 16rem, (min-width: 64rem) 14rem, (min-width: 40rem) 38rem, 100vw" width="1200" height="1600" alt="Geonwoo Bang giving a thumbs-up in front of glaciers and snow-covered mountains under a bright sun" fetchpriority="high">
+    <figcaption class="portrait-cap"><span class="fig-label">Fig. 0</span> Me, and a co-author on the wall. Please don’t poke the co-author.</figcaption>
+  </figure>
+
+  <nav class="toc" aria-label="Sections">
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research plan</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#awards">Awards</a></li>
+    </ul>
+  </nav>
+
+<main class="home-main">
   <!-- render:intro -->
   <header class="intro" data-render="intro"><h1>Geonwoo Bang</h1>
 <p class="dek">Building trustworthy recommenders and LLM agents.</p>
@@ -210,8 +233,9 @@
   </section>
 </main>
 
-<footer class="wrap site-foot">
+<footer class="site-foot">
   <p>© 2026 Geonwoo Bang</p>
 </footer>
+</div>
 </body>
 </html>

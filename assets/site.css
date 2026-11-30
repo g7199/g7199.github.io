@@ -126,6 +126,180 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 2px; 
   .sec { margin-top: 3.5rem; }
 }
 
+/* home layout: the portrait and the section list beside the text column.
+   Narrow screens: portrait on top, the list hidden until the intro scrolls away (assets/toc.js adds .show). */
+.portrait { position: relative; margin: var(--sp-6) 0 0; }
+.portrait-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(60vh, 28rem);
+  object-fit: cover;
+  object-position: 60% 65%;   /* assets/chough.js reads this to find the bird */
+  background: var(--code-bg);
+  border-radius: 3px;
+}
+.portrait-cap { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-2); }
+.portrait-cap .fig-label { font-size: 0.72rem; }
+
+/* the easter egg (assets/chough.js): the bird on the wall glows faintly along its outline in a deep navy, the
+   color of its feathers (a cut-out of the bird, chough-cutout.png, laid over the photo with a drop shadow);
+   a button on top opens the game */
+.chough-glow {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1.5px rgba(176, 192, 236, 0.9)) drop-shadow(0 0 5px rgba(34, 52, 124, 0.85));
+  animation: chough-glow 2.8s ease-in-out infinite;
+}
+@keyframes chough-glow { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+.portrait:has(.chough-spot:hover) .chough-glow,
+.portrait:has(.chough-spot:focus-visible) .chough-glow {
+  animation: none;
+  opacity: 1;
+  filter: drop-shadow(0 0 2px rgba(196, 210, 250, 1)) drop-shadow(0 0 8px rgba(34, 52, 124, 1));
+}
+.chough-spot {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.chough-spot:focus-visible { outline: none; }
+
+/* the game: a plain dialog with an ink border; the page behind goes pale instead of dark */
+.game {
+  width: min(40rem, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: auto;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.game:focus, .game:focus-visible { outline: none; }
+.game::backdrop { background: rgba(255, 255, 255, 0.86); }
+html:has(dialog.game[open]) { overflow: hidden; }
+.game-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.game-head h2 { margin: 0; font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.game-close {
+  padding: 0; border: 0; background: none; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 0.22em;
+}
+.game-close:hover { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
+.game-lede { margin: 0.6rem 0 0.9rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.game-canvas { display: block; width: 100%; height: 22.5rem; border: 1px solid var(--rule); border-radius: 3px; touch-action: none; }
+.game-hud {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0.55rem 0 0;
+  font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.game-hud b { color: var(--ink); font-weight: 600; }
+.game-time { margin-left: auto; }
+.game-strikes i { display: inline-block; width: 0.55rem; height: 0.55rem; margin-left: 0.3rem; border: 1px solid var(--ink-2); border-radius: 50%; vertical-align: -0.02rem; }
+.game-strikes i.on { border-color: var(--signal); background: var(--signal); }
+.game-end { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.6; }
+.game-end p { margin: 0 0 0.5em; }
+.game-end .fig-label { font-size: 0.72rem; }
+.game-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; }
+.game-keys { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.game-btn {
+  min-height: 2.25rem; padding: 0.3rem 0.95rem; border: 1px solid var(--ink); border-radius: 4px;
+  background: var(--bg); color: var(--ink); font: 600 0.8125rem var(--mono); cursor: pointer;
+}
+.game-btn:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 39.99rem) {
+  .game { padding: 0.9rem 0.9rem 1rem; }
+  .game-canvas { height: 21rem; }
+}
+.home .intro { padding-top: var(--sp-5); }
+.sec { scroll-margin-top: 3.25rem; }
+
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc a {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.toc a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.toc a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+@media (max-width: 63.99rem) {
+  .toc {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .toc.show { transform: none; visibility: visible; }
+  .toc ul {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.7rem var(--gutter);
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .toc ul::-webkit-scrollbar { display: none; }
+  .toc li { flex: none; white-space: nowrap; }
+}
+
+@media (min-width: 64rem) {
+  .wrap-home { max-width: calc(14rem + 3rem + var(--measure) + 2 * var(--gutter)); }
+  .home {
+    display: grid;
+    grid-template-columns: 14rem var(--measure);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 3rem;
+  }
+  .portrait { grid-column: 1; grid-row: 1; margin-top: 3.5rem; }
+  .portrait-photo { max-height: calc(100vh - 6rem); }
+  .toc {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    align-self: start;
+    position: sticky;
+    top: var(--sp-6);
+    margin-top: var(--sp-6);
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule-ink);
+  }
+  .toc li + li { margin-top: 0.45rem; }
+  .home-main { grid-column: 2; grid-row: 1 / 3; }
+  .home > .site-foot { grid-column: 2; grid-row: 3; }
+  .home .intro { padding-top: 3.5rem; }
+  .sec { scroll-margin-top: var(--sp-6); }
+}
+
+@media (min-width: 80rem) {
+  .wrap-home { max-width: calc(16rem + 3.5rem + var(--measure) + 2 * var(--gutter)); }
+  .home { grid-template-columns: 16rem var(--measure); column-gap: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.toc) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc { transition: none; }
+  .chough-glow { animation: none; opacity: 0.85; }
+}
+
 .page-title { font-size: 2.125rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; word-spacing: 0.06em; margin: var(--sp-7) 0 var(--sp-6); }
 @media (min-width: 40rem) {
   .page-title { font-size: 2.5rem; }
@@ -404,7 +578,7 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 2px; 
 .site-foot p { margin: 0; }
 
 @media print {
-  .site-head, .post-nav { display: none; }
+  .site-head, .post-nav, .toc { display: none; }
   .more-body { display: block; }
   body { background: #fff; color: #000; }
 }

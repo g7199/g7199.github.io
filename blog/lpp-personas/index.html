@@ -128,8 +128,8 @@
 
   <p>If real people break from their party in personal, lasting ways, simulated people should too. Our method, Latent-Predisposition Personas (LPP), samples a small set of lasting traits once per person, writes them directly into the prompt in plain English, and then makes the model answer decisively before aligning the overall group with published poll numbers.</p>
 
-  <figure id="fig-overview" class="plate wide">
-    <img src="fig_overview.svg" alt="Four steps. 1: sample latent predispositions: engagement high, mid or low, value priorities on six Schwartz values, and issue deviations relative to one's own party. 2: put them into the prompt and read the LLM's answer distribution from next-token probabilities, one question at a time. 3: sharpen the distribution with p to the power 1 over tau, tau equals 0.15, giving a stable person. 4: calibrate with a monotone map per question and party to aggregate toplines and party crosstabs, giving the simulated public." width="960" height="330">
+  <figure id="fig-overview" class="plate">
+    <a href="fig_overview.svg"><img src="fig_overview.svg" alt="Four steps. 1: sample latent predispositions: engagement high, mid or low, value priorities on six Schwartz values, and issue deviations relative to one's own party. 2: put them into the prompt and read the LLM's answer distribution from next-token probabilities, one question at a time. 3: sharpen the distribution with p to the power 1 over tau, tau equals 0.15, giving a stable person. 4: calibrate with a monotone map per question and party to aggregate toplines and party crosstabs, giving the simulated public." width="960" height="330"></a>
     <figcaption><span class="fig-label">Figure 3.</span> The four steps of LPP. Sample lasting traits into the prompt, sharpen each persona’s answer distribution so it stays consistent, and line the whole group up with published poll tables. No individual human’s answers ever go into any persona.</figcaption>
   </figure>
 
@@ -197,8 +197,8 @@ Your views on specific issues:
 
   <p>For every method, we swept post-processing from very noisy (temperature 3) to very sharp (<i>τ</i>&nbsp;=&nbsp;0.01) to trace a full curve of correlation error versus consistency. Then we compared every method at the exact same bar: 90% of human test-retest reliability.</p>
 
-  <figure id="fig-frontier" class="plate wide">
-    <img src="fig_frontier.svg" alt="Six panels, Qwen and Gemma on CEK, GSS and HM. Correlation error is plotted against reliability relative to human. In the shaded region of human-level reliability, the red LPP curve lies below every baseline curve in all six panels. Many baseline curves rise steeply toward human reliability or end before reaching it." width="960" height="535">
+  <figure id="fig-frontier" class="plate">
+    <a href="fig_frontier.svg"><img src="fig_frontier_stack.svg" alt="Six panels: rows CEK, GSS and HM, columns Qwen and Gemma. Correlation error is plotted against reliability relative to human. In the shaded region of human-level reliability, the red LPP curve lies below every baseline curve in all six panels. Many baseline curves rise steeply toward human reliability or end before reaching it." width="682" height="794"></a>
     <figcaption><span class="fig-label">Figure 5.</span> Correlation error vs. consistency on the unseen test halves. Each curve sweeps a method from temperature 3 (left) to sharpening <i>τ</i>&nbsp;=&nbsp;0.01 (right). Shaded zone: at least 90% of human consistency. Star: our frozen LPP setup. Diamond: the gap between two real human samples.</figcaption>
   </figure>
 

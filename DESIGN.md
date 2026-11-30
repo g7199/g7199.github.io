@@ -2,7 +2,7 @@
 
 흰 바탕에 검은 잉크와 무채색 회색만 쓰는 "실험 노트" 톤입니다. 읽는 글과 제목은 그로테스크 한 벌(Schibsted Grotesk), 기록에 해당하는 것(날짜, 학회, 섹션 라벨, 그림 번호, 코드)은 모노 한 벌(JetBrains Mono)로 씁니다.
 링크는 글자와 같은 잉크색에 회색 실선 밑줄을 긋습니다. 홈 섹션은 잉크색 가는 선 아래 작은 모노 대문자 라벨로 시작합니다.
-모든 페이지가 가운데 놓인 한 단(38rem)이고 글자는 왼쪽 정렬입니다. 날짜 칸, 상자, 그림자, 그라디언트, 아이콘은 쓰지 않습니다.
+모든 페이지가 가운데 놓인 한 단(38rem)이고 글자는 왼쪽 정렬입니다. 홈만 넓은 화면(1024px 이상)에서 단 왼쪽에 사진과 섹션 목록 칸이 붙습니다. 날짜 칸, 상자, 그림자, 그라디언트, 아이콘은 쓰지 않습니다.
 넓은 화면(1152px 이상)에서는 단 오른쪽 여백 한 칸을 곁주와 긴 그림의 캡션이 같이 씁니다.
 
 - 스타일: `assets/site.css` 한 파일. 색은 모두 맨 위 `:root`의 변수입니다. 밝은 화면 한 가지만 있고(`color-scheme: light`), 방문자의 시스템이 어두운 모드여도 밝게 보입니다. 어두운 모드 규칙(`prefers-color-scheme: dark`)은 CSS에도 SVG 그림에도 넣지 않습니다.
@@ -81,6 +81,15 @@
 홈과 블로그 목록의 내용은 `content/data.json`에서 나옵니다. `tools/build_home.py`와 `assets/site.js`가 **똑같은** 마크업을 만들어야 하므로 하나를 고치면 다른 하나도 고칩니다(`<html data-swapped="0">`이면 같음).
 
 - 맨 위 오른쪽에 작은 내비게이션(Publications, Blog, CV). 그 아래 이름(`h1`), 한 줄(`p.dek`), 소개(`p.bio`), 연락처(`ul.contact`, 한 줄로).
+- 사진과 섹션 목록(렌더러가 만들지 않는 고정 마크업, `index.html`에 직접 씀): `img.portrait`(`content/images/portrait-720.jpg`, `-1200.jpg`)와 `nav.toc`(섹션마다 `#id` 링크).
+  - 넓은 화면(64rem 이상): `.home` 격자의 왼쪽 칸(14rem, 80rem 이상 16rem)에 사진, 그 아래 섹션 목록. 목록은 잉크색 선 아래 모노 대문자 12px이고, 스크롤해도 화면 위에 붙어 있습니다(`position: sticky`).
+  - 좁은 화면: 사진이 이름 위에 오고(높이 최대 28rem), 섹션 목록은 소개가 화면 밖으로 나가면 맨 위 가로 띠로 내려옵니다.
+  - `assets/toc.js`가 지금 읽는 섹션 링크에 `aria-current`를 붙이고(굵게 + 주황 밑줄), 좁은 화면의 띠를 보이고 숨깁니다. 섹션을 추가하면 `nav.toc`에도 링크를 넣습니다.
+- 사진 캡션 `figcaption.portrait-cap`(`Fig. 0 Me, and a co-author on the wall. Please don’t poke the co-author.`)과 이스터에그(`assets/chough.js`):
+  - 사진 속 담장 위의 새(알프스 까마귀)는 윤곽을 따라 깃털 색에 맞춘 은은한 남색 빛이 천천히 숨 쉬듯 번집니다. 새만 오려 낸 `content/images/chough-cutout.png`를 사진 위 같은 자리에 겹치고 `drop-shadow`로 빛을 냅니다. 마우스를 올리면 빛이 진해지고, 누르면 게임이 열립니다.
+  - 새의 자리는 사진 전체에 대한 비율(`BIRD`, 오려 낸 상자와 같음)이고, 스크립트가 `object-position`을 읽어 잘린 사진에서도 새 위에 놓습니다. 사진을 바꾸면 `BIRD`와 오려 낸 그림을 같이 바꿉니다.
+  - 게임 Rebuttal은 잉크색 테두리의 `dialog.game` 안 캔버스입니다(뒤 페이지는 어둡게가 아니라 흐리게). 새가 인용 번호를 쏘아 Reviewer 2의 점수를 reject → accept까지 네 라운드에 걸쳐 올리고, 라운드마다 코멘트 패턴이 바뀝니다(조준 → 부채꼴 → 비 → 틈이 있는 휩쓸기). 세 번 맞으면 집니다. 이기면 시간과 함께 이메일·LinkedIn 링크와 커피 한 줄이 나오며, 연락처는 홈의 `ul.contact`에서 읽습니다. 난이도는 맨 위 `HP`(라운드별 필요한 명중 수)와 `LIVES`.
+  - 캔버스 색도 사이트와 같습니다: 잉크, 회색, 그리고 새의 부리·맞은 표시·현재 상태에만 주황.
 - 섹션 순서: Education, Research plan, News, Publications, Blog, Experience, Awards and scholarships. 섹션마다 `section.sec` 위에 잉크색 가는 선과 모노 대문자 라벨.
 - 날짜 칸은 없습니다.
   - 한 줄짜리 항목(뉴스, 수상, 글): 항목 뒤에 `<span class="meta">Nov 2026</span>`. 폰에서는 항목 아래로 내려갑니다.
