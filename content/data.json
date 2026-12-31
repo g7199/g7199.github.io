@@ -23,6 +23,26 @@
   "me": "Geonwoo Bang",
   "publications": [
     {
+      "id": "caution-is-not-discrimination-measuring-inferent",
+      "title": "Caution Is Not Discrimination: Measuring Inferential Overreach in LLM-Assisted Digital Forensics",
+      "authors": [
+        "Geonwoo Bang"
+      ],
+      "venue": "Forensic Science International: Digital Investigation",
+      "year": 2026,
+      "type": "conference",
+      "badge": "",
+      "selected": false,
+      "links": {},
+      "bibtex": "",
+      "cover": "content/images/caution-is-not-discrimination-measuring-inferent-myaxllhti1s.jpg",
+      "images": [
+        "content/images/caution-is-not-discrimination-measuring-inferent-myaxllhti1s.jpg"
+      ],
+      "body": "A language model can cite genuine digital evidence and still make a claim that evidence does not license. Given a browser history row it reports that a user deliberately visited a page, though a URL and a timestamp cannot separate a click from a redirect. We call this inferential overreach and study it on the transition from an observed trace to an activity-level proposition in the forensic hierarchy of propositions. We separate two requirements that evidential sufficiency collapses: evidence volume against evidence kind, and trace presence against the relation a trace stands in to the record at issue. The second holds the target fixed and measures relational discrimination, not causal provenance. It is anchored on file execution, where the relation is executable identity, and stress-tested on browser history, where it must be inferred from timing. Across five models, two corpora and two artifact families, overreach under plain prompting runs from 39% to 92% of the browser conditions whose evidence licenses nothing, and the two contrasts show different patterns across models. Naming the forensic criterion does not repair this. On three of five models it drives retention on the single-record condition to zero, cutting unsupported claims by removing supported ones, not by discriminating. On the main browser corpus, naming the relation recovers supported-claim retention relative to the generic criterion on every model and separates the near decoy at least as often. A rule with access only to trace type cannot express that relation in either family, so the limit is structural, and whether models cross it appears to depend on whether the relation is recorded or inferred.",
+      "status": "accepted"
+    },
+    {
       "id": "latent-predisposition-personas-for-heterogeneous",
       "title": "Latent-Predisposition Personas for Heterogeneous and Reliable LLM Survey Simulation",
       "authors": [
@@ -433,19 +453,9 @@
       "text": "One paper accepted to Forensic Science International: Digital Investigation (SCIE, SJR Q1)"
     },
     {
-      "when": "2026.12",
-      "kind": "paper",
-      "text": ""
-    },
-    {
       "when": "2026.11",
       "kind": "paper",
       "text": "One new preprint available on arXiv."
-    },
-    {
-      "when": "",
-      "kind": "paper",
-      "text": ""
     },
     {
       "when": "2026.11",
